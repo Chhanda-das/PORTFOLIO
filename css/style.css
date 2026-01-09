@@ -1,0 +1,412 @@
+/* ===============================
+   ROOT VARIABLES
+================================ */
+:root {
+  --bg: #050814;
+  --text: #e5e7eb;
+  --muted: #cbd5e1;
+  --accent: #00f0ff;
+  --accent-2: #58346c;
+}
+
+/* ===============================
+   GLOBAL
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #081b29, #050814);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ===============================
+   NAVBAR
+================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 18px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(12px);
+  z-index: 100;
+}
+
+.navbar nav a {
+  margin: 0 14px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 6px;
+}
+
+.navbar nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), #a855f7);
+  transition: width 0.35s ease;
+}
+
+.navbar nav a:hover::after {
+  width: 100%;
+}
+
+.navbar nav a:hover {
+  color: var(--accent);
+}
+
+.repo-btn,
+#themeToggle {
+  padding: 8px 14px;
+  background: #0b1220;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* ===============================
+   HERO SECTION
+================================ */
+.hero {
+  min-height: 100vh;
+  padding: 140px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-left h1 {
+  font-size: 3.2rem;
+  margin-bottom: 8px;
+}
+
+.hero-left h2 {
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+
+.hero-left p {
+  max-width: 520px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.hero-buttons {
+  margin-top: 28px;
+  display: flex;
+  gap: 14px;
+}
+
+/* ===============================
+   ANIMATED NAME
+================================ */
+.animated-name {
+  font-size: 3.2rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00f0ff, #a855f7, #00f0ff);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: nameGlow 4s ease-in-out infinite;
+}
+
+@keyframes nameGlow {
+  0% { background-position: 0%; }
+  50% { background-position: 100%; }
+  100% { background-position: 0%; }
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+.btn {
+  padding: 14px 22px;
+  border-radius: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #000;
+}
+
+.secondary {
+  background: #0b1220;
+  border: 1px solid #1e293b;
+  color: var(--text);
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+/* ===============================
+   PROFILE IMAGE – NEON GLOW
+================================ */
+.hero-right {
+  position: relative;
+}
+.animated-name {
+  display: inline-block;
+  font-weight: 700;
+  color: #22c55e;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #22c55e;
+  width: 0;
+  animation: typing 2.5s steps(12, end) forwards,
+             blink 0.7s infinite;
+}
+
+@keyframes typing {
+  to {
+    width: 12ch;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+
+.profile-ring {
+  width: 320px;
+  height: 320px;
+  padding: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent));
+  animation: glowPulse 4s ease-in-out infinite;
+  box-shadow:
+    0 0 25px rgba(0,240,255,.7),
+    0 0 50px rgba(176,38,255,.6),
+    0 0 100px rgba(0,240,255,.5);
+}
+
+.profile-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid #050814;
+}
+
+@keyframes glowPulse {
+  0%,100% {
+    box-shadow:
+      0 0 25px rgba(0,240,255,.7),
+      0 0 50px rgba(176,38,255,.6),
+      0 0 100px rgba(0,240,255,.5);
+  }
+  50% {
+    box-shadow:
+      0 0 40px rgba(0,240,255,.9),
+      0 0 80px rgba(176,38,255,.9),
+      0 0 160px rgba(0,240,255,.8);
+  }
+}
+
+/* ===============================
+   SECTIONS
+================================ */
+/* ===============================
+   SECTION TITLE – ANIMATED GRADIENT
+================================ */
+.title-accent {
+  background: linear-gradient(
+    90deg,
+    #00f0ff,
+    #a855f7,
+    #00f0ff
+  );
+  background-size: 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: titleGlow 4s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes titleGlow {
+  0%   { background-position: 0%; }
+  50%  { background-position: 80%; }
+  100% { background-position: 0%; }
+}
+.section-title {
+  font-size: 2.8rem;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+
+/* ===============================
+   GRID SECTIONS
+================================ */
+.skills-section,
+.projects-section,
+.experience-section,
+.certificates-section,
+.education-section,
+.contact-section {
+  max-width: 1400px;
+  margin: 120px auto;
+  padding: 0 10px;
+}
+
+/* Cards */
+.skill-card,
+.project-card,
+.experience-card,
+.education-card,
+.contact-card,
+.certificate-card {
+  background: #0b1220;
+  border: 1px solid #1e293b;
+  border-radius: 25px;
+  padding: 26px;
+  transition: all 0.35s ease;
+}
+
+/* Hover glow */
+.skill-card:hover,
+.project-card:hover,
+.experience-card:hover,
+.education-card:hover,
+.contact-card:hover,
+.certificate-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px rgba(81, 217, 235, 0.25);
+}
+
+/* ===============================
+   CERTIFICATES
+================================ */
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 50px;
+}
+
+.certificate-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+/* ===============================
+   CONTACT
+================================ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 50px;
+  
+}
+
+.contact-card {
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-card span {
+  font-size: 2rem;
+  margin-bottom: 50px;
+  display: block;
+  margin-top: 20px;
+  max-width: 1500px;
+
+}
+
+/* ===============================
+   REVEAL ANIMATION
+================================ */
+.reveal {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.skill-card,
+.project-card,
+.experience-card,
+.certificate-card,
+.education-card,
+.contact-card {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* ===============================
+   CERTIFICATE MODAL
+================================ */
+.certificate-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(5,8,20,.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 9999;
+}
+
+.certificate-modal img {
+  max-width: 90%;
+  max-height: 75vh;
+  border-radius: 14px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-size: 2.5rem;
+  cursor: pointer;
+}
+
+.download-btn {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), #a855f7);
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 60px;
+    padding: 120px 40px;
+  }
+  .navbar {
+    padding: 16px 20px;
+  }
+}
